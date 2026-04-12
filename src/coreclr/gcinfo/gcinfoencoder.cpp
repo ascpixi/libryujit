@@ -1789,7 +1789,10 @@ void GcInfoEncoder::Build()
                     _ASSERTE((c->liveState->ReadBit(slotIndex) && !becomesLive)
                             || (!c->liveState->ReadBit(slotIndex) && becomesLive));
                     c->liveState->WriteBit(slotIndex, becomesLive);
-                    *c->pCurrent++;
+
+                    // 'pCurrent' points to the iterator of the enclosing scope, so the parentheses
+                    // matter: '*c->pCurrent++' would advance the pointer to the iterator instead.
+                    (*c->pCurrent)++;
                 }
             }
 
