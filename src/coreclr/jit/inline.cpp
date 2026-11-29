@@ -2,6 +2,10 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 #include "jitpch.h"
+
+// libryujit: 'FILE' is an opaque handle here, and the CSV inline statistics are never written
+// by embedded hosts, so these dumps are compiled out.
+#define fprintf(fp, ...) ((void)0)
 #ifdef _MSC_VER
 #pragma hdrstop
 #endif
